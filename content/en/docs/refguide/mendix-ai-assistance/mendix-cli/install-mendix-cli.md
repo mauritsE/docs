@@ -60,10 +60,6 @@ To check the installation in Claude Code, run `/mcp`. The list shows a `mendix` 
 
 ## Connecting an Agent Manually {#connect-manually}
 
-{{% todo %}}
-Verify the options in this section (`--http`, `--port`, `--token`, and `export-skills --stub`) against `mendix run-mcp-server --help` and `mendix export-skills --help` in 11.18. They come from the README of the 11.16 internal package.
-{{% /todo %}}
-
 If the installer does not set up your agent, or if you want to configure the agent yourself, connect the agent to the MCP server of Mendix CLI in one of the following ways:
 
 * [Standard input and output](#stdio) – The agent starts Mendix CLI itself and communicates with it over standard input and output. This is the simplest option.
@@ -87,7 +83,7 @@ To start the MCP server yourself, run the following command. Replace `PROJECT_FI
 mendix run-mcp-server PROJECT_FILE --http
 ```
 
-The server uses Streamable HTTP at `http://127.0.0.1:7337/mcp`. It accepts connections only from your own computer, and from one agent at a time. To use another port, add the `--port` option with the port number. To let the server choose a free port, use `--port 0`.
+The server uses Streamable HTTP at `http://127.0.0.1:7337/mcp`. It accepts connections only from your own computer, and from one agent at a time. To use another port, add the `--port` option with the port number. To let the server choose a free port, use `--port 0`. For all options, see the [run-mcp-server](/refguide/mendix-cli-commands/#run-mcp-server) section of *Mendix CLI Commands*.
 
 Every request must send the header `Authorization: Bearer TOKEN`, where `TOKEN` is the token of the server. The server uses the first of the following tokens that is set:
 
@@ -214,7 +210,11 @@ The first time you build or run an app, Mendix CLI looks for an installed Studio
 How you get the build tools depends on your system:
 
 * macOS – Install Studio Pro of the right version. MxBuild is not available for download for macOS.
-* Windows – Install Studio Pro of the right version, or download MxBuild.
+* Windows – Install Studio Pro of the right version, or download MxBuild with `mendix download-toolchain`.
+
+{{% todo %}}
+Confirm that `download-toolchain` does not work on macOS. Internal notes say MxBuild is not on the Mendix CDN for macOS; the `--help` output does not say so.
+{{% /todo %}}
 
 The following environment variables override the saved choice:
 

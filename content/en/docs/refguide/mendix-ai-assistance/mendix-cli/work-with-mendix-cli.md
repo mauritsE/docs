@@ -54,15 +54,13 @@ To upgrade an app, follow these steps:
 
 After the upgrade, the project opens only in Studio Pro 11.18 and above.
 
-{{% todo %}}
-Verify `-p` and `--dry-run` against `mendix convert --help` in 11.18.
-{{% /todo %}}
-
-To see the upgrade plan without the agent and without writing anything, run the following command:
+To see the upgrade plan without the agent and without writing anything, run the following command. Replace `APP_DIRECTORY` with the directory of your app.
 
 ```shell
-mendix convert -p ./Legacy.mpr --dry-run
+mendix convert --in-place --dry-run APP_DIRECTORY
 ```
+
+For more information, see the [convert](/refguide/mendix-cli-commands/#convert) section of *Mendix CLI Commands*.
 
 ## Creating an App from Requirements {#create-app}
 
