@@ -7,7 +7,7 @@ description: "Describes how to use Mendix CLI with your AI agent to explore, che
 
 ## Introduction
 
-After you [install Mendix CLI](/refguide/install-mendix-cli/), you work with it by asking your AI agent in plain language. The skills of Mendix CLI load when the agent needs them, so you do not have to name them.
+After you [install Mendix CLI](/refguide/install-mendix-cli/), you work with it by asking your AI agent in plain language. The agent loads the skills of Mendix CLI when it needs them, so you do not have to name them.
 
 This how-to shows you how to do the following:
 
@@ -26,7 +26,7 @@ Before starting this how-to, make sure you have the following:
 
 ## Working in a First Session {#first-session}
 
-To get to know Mendix CLI with your own app, follow these steps. Replace *App.mpr* and the entity and page names with the ones in your app.
+To get to know Mendix CLI with your own app, follow these steps (replace *App.mpr* and the entity and page names with the ones in your app):
 
 1. Start your agent in the folder of your project.
 2. Ask the agent to describe the app, for example: "Use Mendix CLI to open ./App.mpr and summarize its modules, entities, and main user flows."
@@ -35,10 +35,10 @@ To get to know Mendix CLI with your own app, follow these steps. Replace *App.mp
 5. Review the difference and the errors that the agent reports.
 6. Ask the agent to save the project. Open the project in Studio Pro and look at the change.
 
-Each change is applied as one transaction, and the agent reports the errors and warnings that it caused. Nothing is written to the *.mpr* file until you ask the agent to save. For more information, see the [How Mendix CLI Changes an App](/refguide/mendix-cli/#how-it-works) section of *Mendix CLI*.
+Mendix CLI applies each change as one transaction, and the agent reports the errors and warnings that the change caused. Mendix CLI does not write to the *.mpr* file until you ask the agent to save. For more information, see the [How Mendix CLI Changes an App](/refguide/mendix-cli/#how-it-works) section of *Mendix CLI*.
 
 {{% alert color="warning" %}}
-Do not have the project open in Studio Pro while the agent changes it through Mendix CLI. The last save overwrites the other's changes.
+Close the project in Studio Pro while the agent changes it through Mendix CLI. Otherwise, the last save overwrites the changes of the other.
 {{% /alert %}}
 
 ## Upgrading an App {#upgrade}
@@ -79,9 +79,9 @@ Confirm which template a new app starts from. The experimental release scope say
 
 Building and running use the saved project. To build and run an app, ask the agent, for example: "Build and run the app and tell me which accounts I can sign in with."
 
-When Mendix CLI runs an app with the built-in database, it puts the database in the *.mendix-cache/cli/run* folder next to the project, so your Studio Pro data stays as it is. If the `Default` configuration of the project points to another database, Mendix CLI warns you and still connects to it. Use a development or test database in that configuration.
+When Mendix CLI runs an app with the built-in database, it stores the database in the *.mendix-cache/cli/run* folder next to the project. This way, your Studio Pro data does not change. If the `Default` configuration of the project points to another database, Mendix CLI warns you and still connects to it. Use a development or test database in that configuration.
 
-To let the agent test the running app in a browser, you can install a browser automation tool for your agent, such as [Playwright CLI](https://github.com/microsoft/playwright-cli). Playwright CLI needs Node.js 20 or above.
+To let the agent test the running app in a browser, install a browser automation tool for your agent, such as [Playwright CLI](https://github.com/microsoft/playwright-cli). Playwright CLI requires Node.js 20 or above.
 
 ### Troubleshooting {#troubleshooting}
 
@@ -92,7 +92,7 @@ The table below lists common problems when you build or run an app:
 | A build fails because of a version mismatch. | Mendix CLI builds only with the build tools of the Mendix version of its engine. Install that Studio Pro version, or download MxBuild on Windows or Linux. |
 | A build or run fails because of Java. | Install Java 25. Mendix CLI does not use the JDK that comes with Studio Pro. On Windows, check `JAVA_HOME`. |
 | Sign-ins fail with HTTP 560 after several restarts. | Start the app with a fresh database. |
-| A Marketplace module is missing. | Mendix CLI does not download Marketplace modules. Download the *.mpk* file and ask the agent to import it. |
+| A module from the Mendix Marketplace is missing. | Mendix CLI does not download modules from the Mendix Marketplace. Download the *.mpk* file and ask the agent to import it. |
 
 ## Read More
 
