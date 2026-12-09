@@ -6,11 +6,11 @@ description: "Describes Mendix CLI, the command-line tool that lets you and your
 ---
 
 {{% alert color="warning" %}}
-Mendix CLI is in Public Beta. For more information, see [Release Status](/releasenotes/release-status/).
+Mendix CLI was introduced in Studio Pro 11.18. It is in Public Beta. For more information, see [Release Status](/releasenotes/release-status/).
 {{% /alert %}}
 
 {{% todo %}}
-Confirm the Studio Pro version that the public beta ships with (11.18 per internal planning) and the final product name ("Mendix CLI" or "MXCLI").
+Confirm the final product name ("Mendix CLI" or "MXCLI").
 {{% /todo %}}
 
 ## Introduction
@@ -52,18 +52,14 @@ The MCP server provides skills that teach the agent how to work with Mendix. The
 
 To read, check, and change a model, you need the following:
 
-* System – A Mac with Apple silicon or a Windows x64 PC. For Linux (x64 and arm64), a package with only the command line is available.
+* System – A Mac with Apple silicon or a Windows x64 PC.
 * Project – A Mendix project of version 9 or above. Mendix CLI can also create a new app.
 * Agent – Claude Code, Codex CLI, GitHub Copilot CLI, GitHub Copilot in Visual Studio Code, or Pi. Codex and Copilot need Node.js. You can connect other agents that support MCP manually.
 
 To build and run apps, you also need the following:
 
-* Build tools – Studio Pro of the same Mendix version as the Mendix CLI engine that you use, at the build of that engine or a later patch. On Windows and Linux, Mendix CLI can download MxBuild instead.
+* Build tools – Studio Pro of the same Mendix version as the Mendix CLI engine that you use, at the build of that engine or a later patch. On Windows, Mendix CLI can download MxBuild instead.
 * Java – Java 25, for example [Eclipse Temurin 25](https://adoptium.net/temurin/releases/?version=25). Mendix CLI does not use the Java Development Kit (JDK) that comes with Studio Pro. On Windows, set `JAVA_HOME` to the JDK folder.
-
-{{% todo %}}
-Confirm which platforms are in the public beta. Internal notes from November 2026 say the Windows package was built on a Mac and had not yet run on Windows.
-{{% /todo %}}
 
 ## Mendix Versions and Engines {#versions}
 
@@ -77,7 +73,7 @@ To keep a project at its own version, choose the engine for that version in one 
 * For one command, add the `--metamodel` option, for example `mendix --metamodel 11.16 check App.mpr`.
 
 {{% todo %}}
-List the engines that the public beta package contains. The internal build of 2026-11-25 held 11.12, 11.16, and 11.17.
+List the Mendix versions that Mendix CLI in Studio Pro 11.18 can read and write without upgrading the project. The internal build of 2026-11-25 held engines for 11.12, 11.16, and 11.17.
 {{% /todo %}}
 
 ## Limitations {#limitations}
@@ -88,10 +84,11 @@ Mendix CLI has the following limitations:
 * Do not change the same project in Studio Pro and through Mendix CLI at the same time. The last save overwrites the other's changes.
 * Mendix CLI does not download modules from the Mendix Marketplace. Download the *.mpk* file and ask the agent to import it.
 * Mendix CLI does not work with Git. Use your own version control tools.
+* Mendix CLI does not support blob documents, which are documents that Studio Pro extensions add to an app.
 * Keep your projects outside the temporary folder of your operating system. MxBuild treats a project in that folder as temporary and removes it after a build.
 
 {{% todo %}}
-Confirm whether apps with blob documents (documents that extensions define) can be opened, and whether creating apps from Marketplace templates is supported. The experimental release scope excluded both.
+Confirm whether creating apps from Mendix Marketplace templates is supported. The experimental release scope excluded it.
 {{% /todo %}}
 
 ## Read More

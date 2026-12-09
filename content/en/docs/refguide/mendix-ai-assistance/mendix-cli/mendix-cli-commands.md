@@ -40,7 +40,7 @@ The table below lists the commands that work with a project:
 | `metamodels` | Lists the engines in the package, one for each Mendix version that Mendix CLI supports. | `mendix metamodels` |
 
 {{% todo %}}
-Add the options and exit codes of `check` (the experimental release scope mentions mx-compatible exit codes, `--ham-codes`, SARIF output, and `--fail-on`) and the syntax of `module-import`. Confirm whether `create-project` and `export-security-overview` are in the public beta.
+Add the options and exit codes of `check` (the experimental release scope mentions mx-compatible exit codes, an option for the codes of Mendix CLI itself, SARIF output, and `--fail-on`) and the syntax of `module-import`. Confirm whether `create-project` and `export-security-overview` are in the public beta.
 {{% /todo %}}
 
 ## Build and Run Commands {#build}
@@ -68,7 +68,7 @@ The table below lists the build tools commands, as described for the build of 20
 | --- | --- |
 | `toolchain list` | Shows which Studio Pro or MxBuild builds and runs your apps for each Mendix version. |
 | `toolchain find` | Looks for installed Studio Pro versions and saves the newest one for each Mendix version. Run it after you install another Studio Pro version. |
-| `toolchain download MENDIX_VERSION` | Downloads MxBuild of the given Mendix version. This command is available on Windows and Linux only. |
+| `toolchain download MENDIX_VERSION` | Downloads MxBuild of the given Mendix version. This command is available on Windows only. |
 
 ## Agent Commands {#agent}
 

@@ -89,7 +89,7 @@ The table below lists common problems when you build or run an app:
 
 | Problem | Solution |
 | --- | --- |
-| A build fails because of a version mismatch. | Mendix CLI builds only with the build tools of the Mendix version of its engine. Install that Studio Pro version, or download MxBuild on Windows or Linux. |
+| A build fails because of a version mismatch. | Mendix CLI builds only with the build tools of the Mendix version of its engine. Install that Studio Pro version, or download MxBuild on Windows. |
 | A build or run fails because of Java. | Install Java 25. Mendix CLI does not use the JDK that comes with Studio Pro. On Windows, check `JAVA_HOME`. |
 | Sign-ins fail with HTTP 560 after several restarts. | Start the app with a fresh database. |
 | A module from the Mendix Marketplace is missing. | Mendix CLI does not download modules from the Mendix Marketplace. Download the *.mpk* file and ask the agent to import it. |

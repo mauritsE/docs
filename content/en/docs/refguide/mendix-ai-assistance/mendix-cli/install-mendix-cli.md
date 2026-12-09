@@ -24,15 +24,15 @@ Before starting this how-to, make sure you have the following:
 
 ## Installing Mendix CLI with the Installer {#install}
 
-The Mendix CLI package contains an installer. The installer sets up Mendix CLI for the AI agents on your computer.
+Mendix CLI comes with Studio Pro 11.18 and above. The Mendix CLI package contains an installer. The installer sets up Mendix CLI for the AI agents on your computer.
 
 {{% todo %}}
-Add where to download the package for the public beta. Internal notes do not agree: "ships with Studio Pro", "a file in the Studio Pro installation folder and a public GitHub download", and "download location to be confirmed".
+Add where the Mendix CLI package is in the Studio Pro installation, and whether it must be unpacked before you run the installer.
 {{% /todo %}}
 
 To install Mendix CLI, follow these steps:
 
-1. Download the Mendix CLI package for your system.
+1. Go to the Mendix CLI package in your Studio Pro installation.
 2. Unpack the package.
 3. Open a terminal in the unpacked folder and run the installer:
 
@@ -210,7 +210,7 @@ The first time you build or run an app, Mendix CLI looks for an installed Studio
 How you get the build tools depends on your system:
 
 * macOS – Install Studio Pro of the right version. MxBuild is not available for download for macOS.
-* Windows and Linux – Install Studio Pro of the right version, or download MxBuild.
+* Windows – Install Studio Pro of the right version, or download MxBuild.
 
 The following environment variables override the saved choice:
 
@@ -231,5 +231,5 @@ To uninstall Mendix CLI, remove it from each agent, and then delete the Mendix C
 * Pi – run `pi remove ~/.local/share/mendix-cli/pi/mendix-cli`.
 
 {{% todo %}}
-Confirm the name of the Codex marketplace to remove. The 11.16 internal README calls it `ham`.
+Confirm the name of the Codex marketplace to remove.
 {{% /todo %}}
