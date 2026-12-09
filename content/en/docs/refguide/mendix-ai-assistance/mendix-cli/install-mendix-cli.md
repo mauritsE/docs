@@ -20,7 +20,7 @@ This how-to shows you how to do the following:
 Before starting this how-to, make sure you have the following:
 
 * A supported system and AI agent, as described in the [Requirements](/refguide/mendix-cli/#requirements) section of *Mendix CLI*
-* A copy of your project, or your project on a version control branch (the first save with Mendix CLI can upgrade the project to a newer Mendix version)
+* A copy of your project, or your project on a version control branch (the first save with Mendix CLI upgrades a project of an older version to Mendix 11.18)
 
 ## Installing Mendix CLI with the Installer {#install}
 
@@ -203,7 +203,7 @@ To check the result, open a new terminal and run `mendix --version`. The command
 
 ## Setting Up the Build Tools {#build-tools}
 
-You can read, check, change, and save a model without build tools. To build and run apps, Mendix CLI uses MxBuild or the build tools of an installed Studio Pro, of the same Mendix version as the engine. It also needs Java 25 on the `PATH`.
+You can read, check, change, and save a model without build tools. To build and run apps, Mendix CLI uses the build tools of an installed Studio Pro 11.18, or MxBuild 11.18. It also needs Java 25 on the `PATH`.
 
 The first time you build or run an app, Mendix CLI looks for an installed Studio Pro of the right version, tells you which one it found, and saves that choice. Later builds use the saved choice.
 

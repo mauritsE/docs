@@ -43,16 +43,16 @@ Close the project in Studio Pro while the agent changes it through Mendix CLI. O
 
 ## Upgrading an App {#upgrade}
 
-Mendix CLI can upgrade a project from Mendix 9 or above to the Mendix version of its engine. For more information, see the [Mendix Versions and Engines](/refguide/mendix-cli/#versions) section of *Mendix CLI*.
+Mendix CLI can upgrade a project of Mendix 9.0 or above to Mendix 11.18. For more information, see the [Mendix Versions](/refguide/mendix-cli/#versions) section of *Mendix CLI*.
 
 To upgrade an app, follow these steps:
 
-1. Ask the agent for an upgrade plan, for example: "Upgrade ./Legacy.mpr to the newest Mendix version that Mendix CLI holds. Show me the upgrade plan and ask before you save."
+1. Ask the agent for an upgrade plan, for example: "Upgrade ./Legacy.mpr to Mendix 11.18. Show me the upgrade plan and ask before you save."
 2. Review the plan. Until the save, the project is read-only.
 3. Ask the agent to save. Mendix CLI backs up the original project in the *.mendix-cache/cli/upgrade* folder next to the project.
 4. Ask the agent to list and fix what the upgrade left open.
 
-After the upgrade, the project opens only in the Studio Pro version of the new Mendix version.
+After the upgrade, the project opens only in Studio Pro 11.18 and above.
 
 To see the upgrade plan without the agent and without writing anything, run the following command:
 
@@ -71,10 +71,6 @@ Mendix CLI can create a new app. To create an app from a requirements document, 
 
 For a large requirements document, ask for one area at a time.
 
-{{% todo %}}
-Confirm which template a new app starts from. The experimental release scope says new apps use the blank template that comes with Studio Pro, and not Marketplace templates.
-{{% /todo %}}
-
 ## Building and Running an App {#build-run}
 
 Building and running use the saved project. To build and run an app, ask the agent, for example: "Build and run the app and tell me which accounts I can sign in with."
@@ -89,7 +85,7 @@ The table below lists common problems when you build or run an app:
 
 | Problem | Solution |
 | --- | --- |
-| A build fails because of a version mismatch. | Mendix CLI builds only with the build tools of the Mendix version of its engine. Install that Studio Pro version, or download MxBuild on Windows. |
+| A build fails because of a version mismatch. | Mendix CLI builds only with the build tools of Mendix 11.18. Install Studio Pro 11.18, or download MxBuild on Windows. |
 | A build or run fails because of Java. | Install Java 25. Mendix CLI does not use the JDK that comes with Studio Pro. On Windows, check `JAVA_HOME`. |
 | Sign-ins fail with HTTP 560 after several restarts. | Start the app with a fresh database. |
 | A module from the Mendix Marketplace is missing. | Mendix CLI does not download modules from the Mendix Marketplace. Download the *.mpk* file and ask the agent to import it. |

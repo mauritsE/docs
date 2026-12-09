@@ -25,8 +25,7 @@ The table below lists options that work with every command:
 
 | Option | Description |
 | --- | --- |
-| `--version` | Shows the version of Mendix CLI and the Mendix version that it reads and writes. With `--metamodel`, shows the build of that engine. |
-| `--metamodel MENDIX_VERSION` | Runs the command in the engine of the given Mendix version, for example `mendix --metamodel 11.16 check App.mpr`. |
+| `--version` | Shows the version of Mendix CLI and the Mendix version that it reads and writes. |
 
 ## Model Commands {#model}
 
@@ -35,9 +34,8 @@ The table below lists the commands that work with a project:
 | Command | Description | Example |
 | --- | --- | --- |
 | `check` | Checks the project for errors and warnings, with the codes and messages of Studio Pro. | `mendix check App.mpr` |
-| `convert` | Upgrades the project to the Mendix version of the engine. With `--dry-run`, shows the upgrade plan without writing anything. | `mendix convert -p App.mpr --dry-run` |
+| `convert` | Upgrades the project to Mendix 11.18. With `--dry-run`, shows the upgrade plan without writing anything. | `mendix convert -p App.mpr --dry-run` |
 | `module-import` | Imports a module package (*.mpk*) into the project. | |
-| `metamodels` | Lists the engines in the package, one for each Mendix version that Mendix CLI supports. | `mendix metamodels` |
 
 {{% todo %}}
 Add the options and exit codes of `check` (the experimental release scope mentions mx-compatible exit codes, an option for the codes of Mendix CLI itself, SARIF output, and `--fail-on`) and the syntax of `module-import`. Confirm whether `create-project` and `export-security-overview` are in the public beta.
@@ -95,7 +93,6 @@ The table below lists the environment variables that Mendix CLI reads:
 
 | Variable | Description |
 | --- | --- |
-| `MENDIX_METAMODEL` | The Mendix version of the engine to use, for example `11.16`. |
 | `MENDIX_STUDIO_PRO_ROOT` | A Studio Pro installation folder to build and run apps with. Overrides the saved choice. |
 | `MENDIX_TOOLCHAIN` | A build tools folder to build and run apps with. Overrides the saved choice. |
 | `MENDIX_MCP_TOKEN` | The token that the MCP server accepts over HTTP, if you do not use the `--token` option. |
