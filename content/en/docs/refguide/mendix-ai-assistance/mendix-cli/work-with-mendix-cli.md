@@ -54,6 +54,10 @@ To upgrade an app, follow these steps:
 
 After the upgrade, the project opens only in Studio Pro 11.18 and above.
 
+{{% todo %}}
+Verify `-p` and `--dry-run` against `mendix convert --help` in 11.18.
+{{% /todo %}}
+
 To see the upgrade plan without the agent and without writing anything, run the following command:
 
 ```shell

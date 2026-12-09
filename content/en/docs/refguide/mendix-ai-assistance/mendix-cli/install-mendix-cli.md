@@ -60,6 +60,10 @@ To check the installation in Claude Code, run `/mcp`. The list shows a `mendix` 
 
 ## Connecting an Agent Manually {#connect-manually}
 
+{{% todo %}}
+Verify the options in this section (`--http`, `--port`, `--token`, and `export-skills --stub`) against `mendix run-mcp-server --help` and `mendix export-skills --help` in 11.18. They come from the README of the 11.16 internal package.
+{{% /todo %}}
+
 If the installer does not set up your agent, or if you want to configure the agent yourself, connect the agent to the MCP server of Mendix CLI in one of the following ways:
 
 * [Standard input and output](#stdio) – The agent starts Mendix CLI itself and communicates with it over standard input and output. This is the simplest option.
@@ -199,7 +203,7 @@ On Windows, run the following command in PowerShell:
 [Environment]::SetEnvironmentVariable("Path", [Environment]::GetEnvironmentVariable("Path", "User") + ";$env:LOCALAPPDATA\mendix-cli\runtime\win-x64", "User")
 ```
 
-To check the result, open a new terminal and run `mendix --version`. The command shows the version of Mendix CLI and the Mendix version that it reads and writes. The first start of `mendix` takes a few seconds. Later starts are faster.
+To check the result, open a new terminal and run `mendix --version`. The command shows the version of Mendix CLI. The first start of `mendix` takes a few seconds. Later starts are faster.
 
 ## Setting Up the Build Tools {#build-tools}
 
