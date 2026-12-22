@@ -90,7 +90,7 @@ Please read more about this in [Control Center](/control-center/).
 
 ### Technical Contacts
 
-You need to appoint a [Technical Contact](/developerportal/general/app-roles/#technical-contact) for each of your applications running in Mendix Cloud or Mendix Cloud Dedicated. The Technical Contact checks the performance of the applications in the Mendix Portal and receives alerts from the Mendix Portal based on errors and warnings in the application. It is possible to have other team members receive these alerts as well.
+You need to appoint a [Technical Contact](/developerportal/access-management/app-roles/#technical-contact) for each of your applications running in Mendix Cloud or Mendix Cloud Dedicated. The Technical Contact checks the performance of the applications in the Mendix Portal and receives alerts from the Mendix Portal based on errors and warnings in the application. It is possible to have other team members receive these alerts as well.
 Reading these alerts carefully and acting upon them is important, as they can affect the performance of your app. For more information on alerts, see [Alerts](/developerportal/operate/monitoring-application-health/).
 
 ### Training
@@ -99,7 +99,9 @@ We expect your support team to be trained and certified on Studio Pro and the Me
 
 ## Platform Status
 
-If there is an issue with the Mendix Platform that affects multiple customers, or if there is planned maintenance, we will communicate this through our [status page](https://status.mendix.com/) and send updates on the progress through email if you have subscribed to this service. It is recommended that your service desk team subscribes to updates from this page.
+If there is an issue with the Mendix Platform that affects multiple customers, or if there is planned maintenance, we will communicate this through our [status page](https://status.mendix.com/), and send updates on the progress through email if you have subscribed to this service. It is recommended that your service desk team subscribes to updates from this page.
+
+Status updates are sent from this email address: `no-reply@statuspage-notifications.mendix.com`.
 
 ## Reach Out to Mendix Support
 

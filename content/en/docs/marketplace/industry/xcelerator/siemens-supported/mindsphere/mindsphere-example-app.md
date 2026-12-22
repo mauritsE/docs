@@ -13,7 +13,7 @@ You can write Mendix apps which analyze data held in Insights Hub, the open, clo
 
 This documentation provides more explanation of the Insights Hub example app. Please note that this app is not production-ready. It is designed as an example of how you might begin to build a Mendix/Insights Hub app.
 
-You can get more detailed information on how to deploy your app to the Insights Hub Platform in [Siemens Insights Hub – deployment](/developerportal/deploy/deploying-to-mindsphere/). If your are interested in how to develop an Insights Hub app with Mendix, visit the [Build an Insights Hub app with Mendix](https://academy.mendix.com/link/path/80/Build-a-MindSphere-app-with-Mendix) learning path.
+You can get more detailed information on how to deploy your app to the Insights Hub Platform in [Siemens Insights Hub – deployment](/developerportal/deploy/deploying-to-mindsphere/). If your are interested in how to develop an Insights Hub app with Mendix, visit the [Build an Insights Hub app with Mendix](https://academy.mendix.com/link/paths/80/Build-an-Insights-Hub-App-with-Mendix) learning path.
 
 ## Prerequisites
 
@@ -106,6 +106,8 @@ All apps running within Insights Hub need to be registered. When you open your a
 
 7. Add the following Insights Hub API Roles to your app and assign them to correct application roles **admin** and **user**, as shown in the table below:
 
+    {{< expandable-table >}}
+
     | **Insights Hub application role** | **Admin** | **User** |
     | ------------------------------- | --------- | -------- |
     | mdsp:core:assetmanagement.standarduser | X |  X |
@@ -121,6 +123,8 @@ All apps running within Insights Hub need to be registered. When you open your a
     | mdsp:core:tm.tenantUser | X |  X |
     | mdsp:core:tsm.full-access | X |   |
     | mdsp:core:tsm.read-only | X |  X |
+
+    {{< /expandable-table >}}
 
     {{< figure src="/attachments/partners/siemens/mindsphere/mindsphere-example-app/devcockpit-mdsp-api-roles.png" alt="Choose app registration" >}}
 
