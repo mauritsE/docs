@@ -74,10 +74,14 @@ For information on which mobile operating systems are supported by the Mendix na
 
 Download the latest version (current LTS 11.12) of Make It Native using these QR codes:
 
-|                                  Android                                  |                                iOS                                |
-| :-----------------------------------------------------------------------: | :---------------------------------------------------------------: |
+{{< expandable-table >}}
+
+| Android | iOS |
+| -------- | --- |
 | {{< figure src="/attachments/refguide/mobile/native-mobile/getting-the-make-it-native-app/android-min-10.png" alt="Android QR Code" class="no-border" >}} | {{< figure src="/attachments/refguide/mobile/native-mobile/getting-the-make-it-native-app/ios-min-10.png" alt="iOS QR Code" class="no-border" >}} |
-|   [Latest Version](https://play.google.com/store/apps/details?id=com.mendix.developerapp.mx10)    |        [Latest Version](https://apps.apple.com/us/app/make-it-native/id6450037464)         |        |
+| [Latest Version](https://play.google.com/store/apps/details?id=com.mendix.developerapp.mx10) | [Latest Version](https://apps.apple.com/us/app/make-it-native/id6450037464) |
+
+{{< /expandable-table >}}
 
 ### Using the Versions of Make It Native
 
@@ -101,6 +105,8 @@ If you want to use a custom version of Mendix you can always [create a Custom De
 
 Mendix strives to make building and running native mobile apps as simple as possible. But because some complexity is inherent in making apps, problems can come up. If you are having issues while building or running native mobile apps, please consult the sections below to see if your issue has already been solved.
 
+When a request from a web or native app fails with an unexpected error, the error dialog shows an error ID (for example, **Error ID: a1b2c3d4**). In native apps, the ID appears below the error message. Error IDs makes it easier to find the log entry for an error that an end-user reports. 
+
 ### Make It Native App
 
 To troubleshoot issues related to the Make it Native app, see the sections below.
@@ -108,6 +114,12 @@ To troubleshoot issues related to the Make it Native app, see the sections below
 #### Port Issues
 
 Mendix recommends keeping the **Runtime port** in your [configuration](/refguide/configurations-tab/#server) on **8080**. If you change it, do not change it to **8083**, because that is designated for app packaging.
+
+##### Edge Case - Firewall Allow Edge Traversal Rule
+
+If you have completed all the set up guidance for your app and Make It Native (setting up ports, resolving errors in your app, etc.) and it still does not load on your device, it might be due to a setting regarding edge traversal: **Allow Edge traversal**.
+
+To fix this issue, please ensure after you confirm ports `8080` and `8083` are set up for Mendix per our generic [Firewall Settings requirements](/refguide/system-requirements/#firewall-settings) or our Mac-specific [Paralells](/refguide/using-mendix-studio-pro-on-a-mac/) requirements, then click the **Advanced** tab for those ports. There you can select the **Allow Edge Traversal** option for both ports so that your mobile testing app opens as expected.
 
 #### Wifi Network Settings
 
@@ -137,7 +149,7 @@ For the Windows Defender firewall, the most common firewall, do the following:
     1. For each Node.js entry, note their values in the **Program** column. They should all have a green check mark in front of them.<br /> 
     1. If the **Program** column shows a Mendix installation directory, then there should be a green icon in front of the entry. If this is not the case, double-click the entry and select **Allow the connection**:
 
-    {{< figure src="/attachments/howto/mobile/native-mobile/get-started/common-issues/inboundrules.png" alt="inbound rules"   width="350"  class="no-border" >}}
+        {{< figure src="/attachments/howto/mobile/native-mobile/get-started/common-issues/inboundrules.png" alt="inbound rules"   width="350"  class="no-border" >}}
 
 1. Windows distinguishes between two types of networks: private and public. Windows Defender Firewall applies stricter regulations for public networks. If, and only if, you are connected to a trusted network, configure the network as **Private** on your computer.
 

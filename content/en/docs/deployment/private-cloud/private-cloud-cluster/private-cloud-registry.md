@@ -240,6 +240,8 @@ Here are a few example configurations for container registries:
 
 **Docker Hub**
 
+{{< expandable-table >}}
+
 | Field               | Value           |
 | ------------------- | --------------- |
 | Push URL            | index.docker.io |
@@ -249,10 +251,14 @@ Here are a few example configurations for container registries:
 | User                | A username for Docker Hub |
 | Password            | An access token for the Docker Hub user |
 
+{{< /expandable-table >}}
+
 The access token needs read and write permissions.
 Docker Hub will automatically create the repository when an image is pushed.
 
 **quay.io**
+
+{{< expandable-table >}}
 
 | Field               | Value           |
 | ------------------- | --------------- |
@@ -263,10 +269,14 @@ Docker Hub will automatically create the repository when an image is pushed.
 | User                | Username for a quay.io robot account |
 | Password            | Token (password) for the robot account |
 
+{{< /expandable-table >}}
+
 Before pushing images to quay.io, you will need to create the repository first.
 To access quay.io, you will need to create a robot account, and give this account write permissions to the destination repository.
 
 **JFROG Artifactory**, **Sonatype Nexus**, **Harbor**, **GitLab registry** and other on-premise registries
+
+{{< expandable-table >}}
 
 | Field               | Value                  |
 | ------------------- | ---------------------- |
@@ -277,10 +287,14 @@ To access quay.io, you will need to create a robot account, and give this accoun
 | User                | Username for a user or account with push and pull permissions |
 | Password            | Token (password) for a user or account with push and pull permissions |
 
+{{< /expandable-table >}}
+
 Check your image registry documentation to see if repositories can be created automatically (on push) or need to be pre-created.
 Some registries impose limitations on repository names, for example the repository path cannot have more than three parts.
 
 **STACKIT container registry**
+
+{{< expandable-table >}}
 
 | Field               | Value                                                                                          |
 | ------------------- | -----------------------------------------------------------------------------------------------|
@@ -291,6 +305,8 @@ Some registries impose limitations on repository names, for example the reposito
 | User                | Username for the registry robot account                                                        |
 | Password            | Token (password) for the robot account                                                         |
 
+{{< /expandable-table >}}
+
 Before pushing images to container registry, you must first create the registry.
 
 Example:
@@ -299,7 +315,12 @@ Example:
    kubectl patch serviceaccount default -n <namespace> -p '{"imagePullSecrets": [{"name": "<secret-name>"}]}'
    ```
 
-In order to fetch the container images from container registry, patch the `default` service account with the registry credentials. Both mxpc-cli and mx-ops-cli automatically generate a secret named `mendix-generic-registry-secret`. This secret holds the necessary registry credentials, enabling pods to pull images.
+In order to fetch the container images from container registry, patch the `default` service account with the registry credentials. Mxpc-cli and mx-ops-cli automatically generate the following secrets:
+
+* Mxpc-cli (the classic installer) creates `mendix-registry-generic-secret`.
+* Mx-ops-cli (the Helm chart UI installer) creates `mendix-generic-registry-secret`.
+
+These secrets hold the necessary registry credentials, enabling pods to pull images.
 
 ### Existing Docker Registry Secret
 

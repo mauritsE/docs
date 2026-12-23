@@ -10,7 +10,9 @@ description: "Describes how to deploy using a Docker image by using Mendix Porta
 This guide provides a walkthrough for deploying your Mendix application using [Mendix Portable Runtime](/developerportal/deploy/portable-app-distribution-deploy/) with Docker. This approach is particularly useful for containerized environments, and can significantly ease your CI/CD setup.
 
 {{% alert color="info" %}}
-This document is not an official Mendix implementation, or a substitute for recommended production deployment strategies. For more features, such as app management or governance, we suggest using [Mendix on Kubernetes](/developerportal/deploy/private-cloud/) or [Mendix on Azure](/developerportal/deploy/mendix-on-azure/), which offer a structured, tested experience with cloud infrastructure. 
+This document provides an example of how to deploy an app using Mendix Portable Runtime. Mendix Portable Runtime is supported for production use. The pipeline, infrastructure, and other components shown here are for illustration purposes only and are not part of the Mendix support scope. You are responsible for designing, operating, and supporting these parts of your deployment.
+
+If you want a managed experience with features such as app management, governance, and tested cloud infrastructure, consider [Mendix on Kubernetes](/developerportal/deploy/private-cloud/) or [Mendix on Azure](/developerportal/deploy/mendix-on-azure/).
 
 For information about the scope of support, see [Support for Different Deployment Strategies](/support/deployment-strategy-support/).
 {{% /alert %}}
@@ -190,11 +192,15 @@ This example assumes that your configuration is named Default.
 
 You can configure the Mendix Runtime by using environment variables. For example, the following environment variables are supported:
 
+{{< expandable-table >}}
+
 | Environment Variable | Description |
 | --- | --- |
-| `RUNTIME_PARAMS_DATABASE_TYPE` | The type of the database (for example, PostgreSQL, MySQL)|
+| `RUNTIME_PARAMS_DATABASE_TYPE` | The type of the database (for example, PostgreSQL, MySQL) |
 | `RUNTIME_PARAMS_DATABASE_HOST` | The host name and port of the database server |
-| `RUNTIME_PARAMS_DATABASE_NAME` |The name of the database |
+| `RUNTIME_PARAMS_DATABASE_NAME` | The name of the database |
+
+{{< /expandable-table >}}
 
 For more information, see [Runtime Customization](/refguide/custom-settings/#introduction).
 
@@ -235,6 +241,8 @@ The Mendix Runtime logs to a standard output by default. You can configure the l
 
 The following log levels are supported (in order of verbosity):
 
+{{< expandable-table >}}
+
 | Log Level | Description |
 | --------- | ----------- |
 | `TRACE` | Most verbose—logs all internal operations |
@@ -244,15 +252,21 @@ The following log levels are supported (in order of verbosity):
 | `ERROR` | Error events that may still allow the app to continue |
 | `CRITICAL` | Severe errors that may cause the app to stop |
 
+{{< /expandable-table >}}
+
 ## Health Checks
 
 The Mendix Runtime exposes health check endpoints that can be used to monitor the status of your app:
+
+{{< expandable-table >}}
 
 | EndPoint | Description |
 | -------- | ----------- |
 | `/health` | Returns the overall health status of the app |
 | `/health/live` | Returns the liveness status—indicates if the app is running |
 | `/health/ready` | Returns the readiness status—indicates if the app is ready to serve traffic |
+
+{{< /expandable-table >}}
 
 These endpoints are especially useful when integrating with orchestration platforms such as Kubernetes, which rely on liveness and readiness probes to manage container lifecycle.
 

@@ -10,7 +10,7 @@ weight: 20
 The Maia **Resources** page allows you to increase the capacity of Maia Units for using Maia Make in Studio Pro. From here, you can provision, upgrade, downgrade, and deprovision Maia Units and manage the resources for Maia Make for your company. For more information on Maia Make’s capabilities, see [Mendix AI Assistance (Maia)](/refguide/mendix-ai-assistance/).
 
 {{% alert color="info" %}}
-Maia Units are only required for Maia Make. Other Maia features (for example, Maia Plan) do not require Maia Units.
+Maia Units are only required for Maia Make. Other Maia features (for example, Maia Spec) do not require Maia Units.
 {{% /alert %}}
 
 ## Prerequisites
@@ -89,6 +89,28 @@ To deprovision, select a plan of type **Provisioned** from your resources overvi
 
 {{% alert color="info" %}}
 Your subscription plan operates on a monthly bundle cycle. When you deprovision a resource, the deprovisioning takes effect at the end of the current subscription month. Until that date, you can still use the resource and the status in the overview reads **Plan Deprovision Scheduled**.
+{{% /alert %}}
+
+## Estimating Your Maia Units Needs {#estimating-maia-units}
+
+The number of Maia Units a prompt consumes depends on the task you ask Maia to perform. Small, focused changes consume few units. Tasks that involve multiple steps, such as running and validating your app, consume more.
+
+The table below shows how many Maia Units some example prompts currently consume. Use these examples as a reference when you estimate how many Maia Units your organization needs each month.
+
+{{< expandable-table >}}
+
+| Example Prompt | Maia Units |
+| --- | --- |
+| Generate an order entity | 4 |
+| Create a plan for an order management system for an electric vehicle company | 30 |
+| Generate overview pages for the order entity | 42 |
+| Create a delete microflow for the orders entity | 50 |
+| Run and validate my app | 90 |
+
+{{< /expandable-table >}}
+
+{{% alert color="info" %}}
+These values are indicative. Actual consumption varies with the size and complexity of your app, how specific your prompt is, and how much follow-up is needed in the conversation. To see your company's actual usage, see the [Monthly Consumption](#consumption) section.
 {{% /alert %}}
 
 ## Audit Logs

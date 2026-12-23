@@ -54,6 +54,10 @@ The [Mendix Runtime](/refguide/runtime/) executes the application model that is 
 
 Mobile app development allows you to create native mobile and progressive web apps. For more information, see [Mobile](/refguide/mobile/). 
 
+## Agentic Development
+
+In agentic development, you give an AI agent a development goal, and the agent carries out the work. You can use your own agent without Studio Pro through Mendix CLI, use Maia in Studio Pro, or use your own agent in Studio Pro. For more information, see [Agentic Development](/refguide/agentic-development/).
+
 ## Guide Categories
 
 The *Studio Pro 11 Guide* is divided into the following categories:
